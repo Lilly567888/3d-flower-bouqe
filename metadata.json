@@ -1,0 +1,6 @@
+{
+  "name": "A Little Flower For You 🌸",
+  "description": "An interactive 3D fantasy garden where a glowing seed grows into a blooming flower to reveal a heartfelt friendship message and bouquet surprise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

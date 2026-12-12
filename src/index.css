@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --baby-pink: #F8C8DC;
+    --soft-blush: #FFE4EC;
+    --lavender: #DCC6F5;
+    --cream-white: #FFF9F5;
+    --rose-pink: #F4A6C1;
+    --soft-purple: #C8B6E2;
+    --plum-ink: #3D1F33;
+    --plum-muted: #6E4A62;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #FFF9F5 0%, #FFE4EC 48%, #F8C8DC 82%, #DCC6F5 100%);
+    color: var(--plum-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Frosted pastel glass surface optimized without expensive backdrop-filter stalls over WebGL */
+.glass-pastel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 249, 245, 0.88) 0%,
+    rgba(255, 228, 236, 0.78) 55%,
+    rgba(220, 198, 245, 0.74) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 24px 60px -16px rgba(141, 79, 118, 0.24),
+    0 8px 24px -8px rgba(200, 182, 226, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 249, 245, 0.86) 0%,
+    rgba(255, 228, 236, 0.8) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -8px rgba(141, 79, 118, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-glow-rose {
+  background: linear-gradient(135deg, #F4A6C1 0%, #E78BB0 48%, #C8B6E2 100%);
+  box-shadow:
+    0 10px 28px -6px rgba(226, 118, 162, 0.55),
+    0 4px 12px -2px rgba(200, 182, 226, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+}
+
+.btn-glow-rose:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 16px 36px -6px rgba(226, 118, 162, 0.68),
+    0 6px 18px -2px rgba(200, 182, 226, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  filter: brightness(1.03);
+}
+
+.btn-glow-rose:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Custom elegant scroll area for small screens if needed */
+.scroll-soft::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: rgba(196, 134, 170, 0.35);
+  border-radius: 9999px;
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
